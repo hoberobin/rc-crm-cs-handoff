@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>rc-crm · CS Handoff</title>
+<style>
+  :root {
+    --navy: #0d4d6e;
+    --navy-dark: #093a55;
+    --navy-soft: #e7f1f6;
+    --accent: #96c7f2;
+    --ink: #1d2733;
+    --muted: #5a6b7a;
+    --rule: #e3e8ec;
+    --bg: #f7f9fb;
+    --ok: #2e8b57;
+    --warn: #e08600;
+    --bad: #c0392b;
+    --shadow: 0 1px 3px rgba(13, 77, 110, .08), 0 8px 24px rgba(13, 77, 110, .06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  a { color: var(--navy); }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: #fff;
+    padding: 64px 0 72px;
+  }
+  header.hero .tag {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,.16);
+    color: #cfe3ed;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  header.hero h1 {
+    font-size: 46px;
+    line-height: 1.08;
+    margin: 0 0 14px;
+    font-weight: 700;
+  }
+  header.hero p.lede {
+    font-size: 19px;
+    color: #d7e7ef;
+    max-width: 660px;
+    margin: 0;
+  }
+
+  nav.toc {
+    background: #fff;
+    border-bottom: 1px solid var(--rule);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  nav.toc .inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    max-width: 940px;
+  }
+  nav.toc a {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  nav.toc a:hover { background: var(--navy-soft); color: var(--navy); }
+
+  section { padding: 56px 0; border-bottom: 1px solid var(--rule); }
+  section h2 {
+    font-size: 30px;
+    line-height: 1.2;
+    margin: 0 0 8px;
+    color: var(--navy);
+  }
+  section p.sub {
+    font-size: 17px;
+    color: var(--muted);
+    margin: 0 0 32px;
+    max-width: 700px;
+  }
+  section h3 { margin: 32px 0 12px; font-size: 19px; color: var(--ink); }
+  section p { margin: 0 0 14px; }
+
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 760px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 22px 22px;
+    box-shadow: var(--shadow);
+  }
+  .card h4 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card .ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: var(--navy-soft);
+    color: var(--navy);
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+
+  /* MINDSET */
+  .mindset {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 24px 0;
+  }
+  @media (max-width: 900px) { .mindset { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 540px) { .mindset { grid-template-columns: 1fr; } }
+  .mindset .card { padding: 20px; }
+  .mindset .q {
+    font-size: 13px;
+    letter-spacing: .04em;
+    color: var(--navy);
+    font-weight: 600;
+    margin: 0 0 6px;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: .12em;
+  }
+  .mindset h4 {
+    font-size: 17px;
+    color: var(--ink);
+    margin: 0 0 8px;
+    display: block;
+  }
+  .mindset p { color: var(--muted); font-size: 14px; }
+
+  .callout {
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 18px 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .callout.info { background: var(--navy-soft); border-left: 4px solid var(--navy); }
+  .callout.warn { background: #fdf4e3; border-left: 4px solid var(--warn); }
+  .callout.ok   { background: #e8f4ec; border-left: 4px solid var(--ok); }
+  .callout strong { color: var(--ink); }
+
+  /* STEPS */
+  ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 24px 0; }
+  ol.steps > li {
+    counter-increment: step;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 18px 20px 18px 64px;
+    margin: 12px 0;
+    position: relative;
+    box-shadow: var(--shadow);
+  }
+  ol.steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  ol.steps > li h4 { margin: 0 0 4px; font-size: 16px; color: var(--ink); }
+  ol.steps > li p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* PILLS */
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--navy-soft);
+    color: var(--navy);
+    font-weight: 700;
+    letter-spacing: .06em;
+  }
+  .pill.s1 { background: #fbecea; color: var(--bad); }
+  .pill.s2 { background: #fdf4e3; color: var(--warn); }
+  .pill.s3 { background: var(--navy-soft); color: var(--navy); }
+  .pill.s4 { background: #eef0f2; color: var(--muted); }
+
+  /* SEVERITY */
+  .sev {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 10px 0;
+    box-shadow: var(--shadow);
+  }
+  .sev .lbl { font-weight: 700; color: var(--ink); font-size: 14px; }
+  .sev p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+  footer {
+    text-align: center;
+    padding: 36px 24px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .kbd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: #f2f4f6;
+    border: 1px solid var(--rule);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 12.5px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">CS Handoff · rc-crm</span>
+    <h1>You're QAing the new CRM.</h1>
+    <p class="lede">Engineering has been heads-down building this for two sprints. Before it ships, we need fresh eyes from the people who'll actually live in it. That's you. No engineering background needed — just curiosity and a willingness to click everything. This is a 15-minute read to get you in, oriented, and thinking like a tester.</p>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="inner">
+    <a href="#mindset">Think like a tester</a>
+    <a href="#access">Get in</a>
+    <a href="#built">What's built</a>
+    <a href="#hide">Where bugs hide</a>
+    <a href="#report">When you find one</a>
+    <a href="#help">Stuck?</a>
+  </div>
+</nav>
+
+<section id="mindset">
+  <div class="wrap">
+    <h2>Think like a tester</h2>
+    <p class="sub">A real QA mindset is just curiosity with intent. You're not trying to <em>use</em> the CRM — you're trying to find out where it falls apart. Four questions hold the whole job together.</p>
+
+    <div class="mindset">
+      <div class="card">
+        <div class="q">Question 1</div>
+        <h4>Does it do what it says?</h4>
+        <p>If a button says "Save," does it save? If a label says "required," does it actually block you? Read the UI literally, then check.</p>
+      </div>
+      <div class="card">
+        <div class="q">Question 2</div>
+        <h4>What if I'm sloppy?</h4>
+        <p>Leave fields blank. Type junk. Paste an emoji into a phone field. Click Save twice. Resize the window. Real users do all of this.</p>
+      </div>
+      <div class="card">
+        <div class="q">Question 3</div>
+        <h4>What if I'm in a hurry?</h4>
+        <p>Where do you get stuck for an extra second? Is anything mis-aligned, hidden, or buried? Hesitation is a bug, even if nothing's broken.</p>
+      </div>
+      <div class="card">
+        <div class="q">Question 4</div>
+        <h4>What if I do it differently?</h4>
+        <p>There's usually more than one way into a screen. Try the breadcrumb, the sidebar, refresh mid-flow. Different paths reveal different bugs.</p>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <strong>The shift:</strong> you don't need a checklist of 27 things to test. You need these four questions in the back of your head while you walk through the app. The CRM will tell you what's wrong if you let it.
+    </div>
+  </div>
+</section>
+
+<section id="access">
+  <div class="wrap">
+    <h2>Get in</h2>
+    <p class="sub">Three steps. Two minutes.</p>
+
+    <ol class="steps">
+      <li>
+        <h4>Open the test environment</h4>
+        <p>Go to <a href="https://rc-crm-development.app.levellearning.com">rc-crm-development.app.levellearning.com</a> in Chrome. Bookmark it.</p>
+      </li>
+      <li>
+        <h4>Sign in</h4>
+        <p>Use your own Level Learning credentials — the same account you use day to day. No separate test account needed.</p>
+      </li>
+      <li>
+        <h4>Open the CRM</h4>
+        <p>Click <strong>Settings</strong> in the lower-left of the sidebar, then <strong>All Districts</strong>. That's the front door.</p>
+      </li>
+    </ol>
+
+    <div class="callout ok">
+      <strong>You can't break it.</strong> This is a sandbox. Create fake contacts, delete things, type nonsense — that's the job. Use unique emails like <span class="kbd">qa-test+{today}@example.com</span> so you can find your own data later.
+    </div>
+  </div>
+</section>
+
+<section id="built">
+  <div class="wrap">
+    <h2>What's built</h2>
+    <p class="sub">Eight things landed in this round. They're the surface area you're QAing.</p>
+
+    <div class="grid grid-2">
+      <div class="card"><h4><span class="ico">1</span>All Districts table</h4><p>One searchable table for every district, with a <strong>CRM Onboarding</strong> column that tells you how complete each record is.</p></div>
+      <div class="card"><h4><span class="ico">2</span>District Overview page</h4><p>Per-district landing page: KPI tiles, a Profile block, plus Implementation, Renewal &amp; Growth, and Notes sub-tabs.</p></div>
+      <div class="card"><h4><span class="ico">3</span>Onboarding completeness bar</h4><p>"X of 17 CRM fields complete" at the top of every district. Click <em>Show details</em> to see exactly what's missing.</p></div>
+      <div class="card"><h4><span class="ico">4</span>People — district + global</h4><p>People tab on each district. Plus an All People global tab with bulk-tag, filter, archive.</p></div>
+      <div class="card"><h4><span class="ico">5</span>Add Contact flow</h4><p>One modal for everything: identity, district/school role, contact info, preferred channel. Replaces the old two-step shuffle.</p></div>
+      <div class="card"><h4><span class="ico">6</span>Notes</h4><p>Rich-text notes with tags, timestamps, and authors — on a district, school, or person.</p></div>
+      <div class="card"><h4><span class="ico">7</span>Intercom button</h4><p>From a person's profile, jump straight to that user's Intercom conversation history.</p></div>
+      <div class="card"><h4><span class="ico">8</span>CRM chatbot</h4><p>JSON in / JSON out for bulk migrations. Lets you describe a person in plain language and watch fields fill in.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="hide">
+  <div class="wrap">
+    <h2>Where bugs tend to hide</h2>
+    <p class="sub">Six areas where issues cluster in CRMs like this. Don't go hunting for specific bugs — go look at these places <em>carefully</em>, and the bugs will surface on their own.</p>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h4><span class="ico">⚠️</span>Add Contact &amp; Edit Contact</h4>
+        <p>Forms are where most issues live. Try saving with missing fields, duplicate emails, edge values. Check that Add and Edit show the same fields in the same order. Watch the Save button — does it always do what you expect?</p>
+      </div>
+      <div class="card">
+        <h4><span class="ico">⚠️</span>Switching context</h4>
+        <p>Breadcrumbs, district pickers, tab switches. Does the data actually refresh when you change districts, or are you still looking at the last one? Refresh mid-flow and see what survives.</p>
+      </div>
+      <div class="card">
+        <h4><span class="ico">⚠️</span>The Onboarding bar</h4>
+        <p>"X of 17" and the percentage need to agree with what's actually filled in. Edit one field, save, and watch — does everything that should update actually update together?</p>
+      </div>
+      <div class="card">
+        <h4><span class="ico">⚠️</span>Person ↔ district associations</h4>
+        <p>Adding someone to a school should associate them with both the school and the district. Person details should reflect all their associations. Try moving people between scopes and see what survives.</p>
+      </div>
+      <div class="card">
+        <h4><span class="ico">⚠️</span>Tooltips, labels, helper text</h4>
+        <p>Read every word. Misleading tooltips teach the wrong mental model. Inconsistent labels (e.g. between Add and Edit) confuse users. Typos are real bugs because they make the product feel sloppy.</p>
+      </div>
+      <div class="card">
+        <h4><span class="ico">⚠️</span>Notes</h4>
+        <p>A lot of recent fixes have landed in Notes. Author attribution, timestamps, URLs in the body, tag pills, edit-in-place behavior. Touch all of it and see what feels right and what doesn't.</p>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <strong>Don't go in looking for specific bugs.</strong> Engineering has a long internal list; if you walk in trying to confirm known issues, you'll miss the new ones hiding in plain sight. Just walk the areas above, use the four questions, and write down anything that feels off. We'll match your findings against the known list afterwards.
+    </div>
+  </div>
+</section>
+
+<section id="report">
+  <div class="wrap">
+    <h2>When you find one</h2>
+    <p class="sub">Filing a bug should take 60 seconds, not five. The only two things we need from you are a title and a description. Everything else is optional.</p>
+
+    <div class="callout info" style="margin-bottom:20px;font-size:16px;">
+      <strong>File new bugs in the </strong><a href="https://app.clickup.com/9014039568/v/li/901416756446"><strong>June 5th: Release CRM</strong></a><strong> sprint in ClickUp.</strong> Hit "+ New Task", drop in a title, write a description, hit save. We'll triage from there.
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h4>The title</h4>
+        <p style="color:var(--ink);">Short and specific enough that someone could guess what's broken without opening the ticket. <em>"Add Contact save does nothing on duplicate email"</em> beats <em>"Bug in form."</em></p>
+      </div>
+      <div class="card">
+        <h4>The description</h4>
+        <p style="color:var(--ink);">Tell the story in your own words. Where you were, what you tried, what happened. Paste a screenshot if you have one. That's it.</p>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <strong>Don't write:</strong> "It doesn't work."<br/>
+      <strong>Do write:</strong> "On the People tab of [District], I clicked + Add Contact, filled in everything but Title, and hit Save. Nothing happened — no error, no spinner. I'd expect either an inline error or a successful save."
+    </div>
+
+    <p style="font-size:14px;color:var(--muted);margin-top:18px;">Screenshots help a lot but aren't required. Mac: <span class="kbd">⌘ + Shift + 4</span>. Windows: <span class="kbd">Win + Shift + S</span>. Paste straight into the ticket description. And if something feels like an emergency — can't log in at all, data going missing — DM Hobe before filing so we know to drop everything.</p>
+  </div>
+</section>
+
+<section id="help">
+  <div class="wrap">
+    <h2>Stuck?</h2>
+    <p class="sub">If you're stuck for more than five minutes, ask.</p>
+
+    <div class="grid grid-2">
+      <div class="card"><h4><span class="ico">👋</span>DM Hobe</h4><p>Owns the rc-crm build end-to-end. Best contact for process questions, "is this a bug?" gut-checks, and anything testing-related.</p></div>
+      <div class="card"><h4><span class="ico">👋</span>DM Brett</h4><p>Closest to the customer workflow. Pull in for judgment calls on whether something is a real CS pain point.</p></div>
+    </div>
+
+    <div class="callout info">
+      <strong>One last thing:</strong> when you're done, send Hobe and Brett a one-paragraph wrap-up — what you tested, how long it took, your gut take. That's worth more than 50 bug tickets.
+    </div>
+  </div>
+</section>
+
+<footer>rc-crm · CS Handoff · v2</footer>
+
+</body>
+</html>

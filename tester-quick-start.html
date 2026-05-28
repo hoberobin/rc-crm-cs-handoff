@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>rc-crm · Tester mindset card</title>
+<style>
+  :root {
+    --navy:#0d4d6e;
+    --navy-dark:#093a55;
+    --navy-soft:#e7f1f6;
+    --ink:#1d2733;
+    --muted:#5a6b7a;
+    --rule:#e3e8ec;
+    --warn:#e08600;
+    --bg:#f7f9fb;
+    --shadow: 0 1px 3px rgba(13,77,110,.08), 0 8px 24px rgba(13,77,110,.05);
+  }
+  * { box-sizing:border-box; }
+  body {
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    margin: 0;
+    padding: 30px 24px;
+  }
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  header.top {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: #fff;
+    padding: 26px 30px 28px;
+  }
+  header.top .tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    background: rgba(255,255,255,.16);
+    color: #cfe3ed;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  header.top h1 { margin: 0 0 4px; font-size: 26px; line-height:1.15; }
+  header.top p { margin: 0; color: #d7e7ef; font-size: 14px; max-width: 600px; }
+
+  .strip {
+    background: var(--navy-soft);
+    border-bottom: 1px solid var(--rule);
+    padding: 12px 30px;
+    font-size: 13px;
+    color: var(--navy);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+  .strip strong { color: var(--navy); font-weight: 700; }
+  .strip .kbd {
+    font-family: ui-monospace, Menlo, monospace;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-size: 12px;
+    color: var(--ink);
+  }
+
+  section.panel { padding: 24px 30px; border-bottom: 1px solid var(--rule); }
+  section.panel:last-of-type { border-bottom: none; }
+  section.panel h2 {
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 14px;
+    font-weight: 600;
+  }
+  section.panel h2 .n {
+    background: var(--navy);
+    color: #fff;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    margin-right: 8px;
+    vertical-align: -3px;
+    letter-spacing: 0;
+  }
+
+  .four {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 640px) { .four { grid-template-columns: 1fr; } }
+  .four .q {
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 14px 16px;
+    background: #fafcfd;
+  }
+  .four .q .label {
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .four .q h3 {
+    margin: 4px 0 6px;
+    font-size: 16px;
+    color: var(--ink);
+  }
+  .four .q p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .hide {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 720px) { .hide { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .hide { grid-template-columns: 1fr; } }
+  .hide .h {
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--warn);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #fff;
+  }
+  .hide .h h3 { margin: 0 0 4px; font-size: 13.5px; color: var(--ink); }
+  .hide .h p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+  .bug {
+    background: var(--navy-soft);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .bug strong { color: var(--navy); }
+  .bug ol { margin: 6px 0 0 18px; padding: 0; }
+  .bug ol li { margin: 3px 0; }
+  .bug .kbd {
+    font-family: ui-monospace, Menlo, monospace;
+    background: #fff;
+    border: 1px solid var(--rule);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--ink);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+  .row .b {
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: #fafcfd;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .row .b strong { color: var(--navy); }
+  .row .b .kbd {
+    font-family: ui-monospace, Menlo, monospace;
+    background: #fff;
+    border: 1px solid var(--rule);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--ink);
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 14px;
+    background: #fafcfd;
+  }
+
+  @media print {
+    body { padding: 12px; background: #fff; }
+    .page { box-shadow: none; border: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header class="top">
+    <span class="tag">rc-crm · Tester mindset card</span>
+    <h1>One page. Read once. Keep it open while you test.</h1>
+    <p>You're not following a script. You're a curious user trying to find where the CRM bends. This card is the whole mindset.</p>
+  </header>
+
+  <div class="strip">
+    <span><strong>Open:</strong> <span class="kbd">rc-crm-development.app.levellearning.com</span></span>
+    <span><strong>Sign in:</strong> your own credentials</span>
+    <span><strong>Find the CRM:</strong> Settings → All Districts</span>
+  </div>
+
+  <section class="panel">
+    <h2><span class="n">1</span>The four questions that hold the whole job together</h2>
+    <div class="four">
+      <div class="q">
+        <div class="label">Question 1</div>
+        <h3>Does it do what it says?</h3>
+        <p>If a button says "Save," does it save? If a label says "required," is it actually enforced? Read the UI literally, then verify.</p>
+      </div>
+      <div class="q">
+        <div class="label">Question 2</div>
+        <h3>What if I'm sloppy?</h3>
+        <p>Leave fields blank. Type junk. Paste an emoji into a phone field. Click Save twice fast. Real users do all of this.</p>
+      </div>
+      <div class="q">
+        <div class="label">Question 3</div>
+        <h3>What if I'm in a hurry?</h3>
+        <p>Where do you hesitate? Anything mis-aligned, hidden, slow, or unclear? Hesitation is a bug — even when nothing's "broken."</p>
+      </div>
+      <div class="q">
+        <div class="label">Question 4</div>
+        <h3>What if I do it differently?</h3>
+        <p>Use the breadcrumb instead of the sidebar. Refresh mid-flow. Bring back a tab. Different paths reveal different bugs.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="n">2</span>Six places to look carefully (the rest will come)</h2>
+    <div class="hide">
+      <div class="h"><h3>Add Contact &amp; Edit Contact</h3><p>Forms are bug magnets. Try duplicates, missing fields, Add-vs-Edit parity. Watch the Save button.</p></div>
+      <div class="h"><h3>Switching context</h3><p>Breadcrumbs, district pickers. Does data actually refresh, or is it still the old one?</p></div>
+      <div class="h"><h3>Onboarding bar</h3><p>"X of 17" and the percentage. Edit a field, watch every number that should move.</p></div>
+      <div class="h"><h3>Person ↔ district links</h3><p>Add to a school. Did they get the school AND the district? Both? Neither?</p></div>
+      <div class="h"><h3>Tooltips &amp; labels</h3><p>Read every word. Typos, weird capitalization, ambiguous wording are all real bugs.</p></div>
+      <div class="h"><h3>Notes</h3><p>Lots of recent fixes here. Authors, timestamps, links, edit-in-place. Touch all of it.</p></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="n">3</span>When you find one — title + description, done</h2>
+    <div class="bug">
+      <div style="margin-bottom:10px;"><strong>File it in the </strong><a href="https://app.clickup.com/9014039568/v/li/901416756446" style="color:var(--navy);font-weight:700;">June 5th: Release CRM</a><strong> sprint.</strong> All we need is a title and a description. Screenshot welcome. We'll triage from there.</div>
+      <strong>Don't write:</strong> "It doesn't work."<br/>
+      <strong>Do write:</strong> "On the People tab of [District], I clicked + Add Contact, filled in everything but Title, and hit Save — nothing happened. No error, no spinner. I'd expect either an inline error or a successful save."
+      <div style="margin-top:10px;font-size:13px;color:var(--muted);">Screenshot tip: Mac <span class="kbd">⌘ + Shift + 4</span> · Win <span class="kbd">Win + Shift + S</span>. Paste straight into the description.</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2><span class="n">4</span>The two rules of QA you can't break</h2>
+    <div class="row">
+      <div class="b"><strong>You can't break the app.</strong> This is a sandbox. Create fake contacts, delete things, type nonsense. Use a unique email like <span class="kbd">qa-test+today@example.com</span> so you can always find your own data.</div>
+      <div class="b"><strong>If you hesitate &gt; 5 minutes, ask.</strong> DM Hobe for "is this the right way?" and "is this a bug?" questions. DM Brett for "would CS actually accept this?" judgment calls.</div>
+    </div>
+  </section>
+
+  <footer>rc-crm · Tester mindset card · v2 · print and keep next to your screen</footer>
+</div>
+
+</body>
+</html>
